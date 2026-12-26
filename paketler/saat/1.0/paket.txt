@@ -1,0 +1,6 @@
+ad: saat
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Tam pencere akrepli yelkovanlı saat
+aç: Saat.HC

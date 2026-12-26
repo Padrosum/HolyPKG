@@ -1,5 +1,13 @@
 HolyPKG	1
+P	bloklar	1.0	Padros	GPL-3.0-or-later	Düşen blokları yerleştir, satırları doldur	Bloklar.HC	
+D	Bloklar.HC	5577	4264f56b461f5033f58b82e6e79ff09475f7bb6cb6ec779810724d63e049f69d
+P	mayin	1.0	Padros	GPL-3.0-or-later	Mayın tarlası; sol düğme açar, sağ düğme bayrak koyar	Mayin.HC	
+D	Mayin.HC	4225	b2b88bcb24e930a7d8b7623f0c8606167aba2cbf84b1b8c85750456a1b5fea34
+P	piyano	1.0	Padros	GPL-3.0-or-later	Klavyeyle çalınan piyano	Piyano.HC	
+D	Piyano.HC	2951	0a3223b9b50de942b996db87b8b730eee9248b9f97636cef0815cc07edbf05c6
+P	saat	1.0	Padros	GPL-3.0-or-later	Tam pencere akrepli yelkovanlı saat	Saat.HC	
+D	Saat.HC	1731	3ba8c45ff90aa3befa3525560c8e872a889b8b742607c445cfcfafb24548c9e5
 P	yasam	1.0	Padros	GPL-3.0-or-later	Conway'in Yaşam Oyunu; fareyle hücre ekle, izle	Yasam.HC	
-D	Yasam.HC	1898	523bfcebcd646af15bc4ee5aa12acd2ab35040d1f1a622d1e45c8d14ad32a670
+D	Yasam.HC	2106	9fbf6ed0eff8c79bf50af680b5ce3e8e09d706230495f1c2fd411835ba7940b6
 P	zar	1.0	Padros	GPL-3.0-or-later	Zar atar; Zar(3) ile üç zar	Zar.HC	
 D	Zar.HC	364	5150d3c49028364aabb8b58790db8713b45a2dfb16e1e34d6150cb27c8405835

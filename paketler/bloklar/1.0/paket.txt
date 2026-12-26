@@ -1,0 +1,6 @@
+ad: bloklar
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Düşen blokları yerleştir, satırları doldur
+aç: Bloklar.HC

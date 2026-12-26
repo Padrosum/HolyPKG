@@ -3,6 +3,9 @@ I64 YS_EN = 80;
 I64 YS_BOY = 56;
 I64 YS_KARE = 8;
 
+// Yazılar bir kez oluşturulur: döngüdeki "..." her karede bellek ayırır.
+U8 *YsNesil = "Nesil %d%s", *YsDurdu = "  (durdu)", *YsBos = "";
+U8 *YsYardim = "Fare: ekle  Boşluk: dur  R: rastgele  C: temizle  Q: çık";
 U8 YsA[4480];  // YS_EN * YS_BOY
 U8 YsB[4480];
 
@@ -38,8 +41,10 @@ U0 YsCiz(I64 nesil, Bool dur)
   for (y = 0; y < YS_BOY; y++)
     for (x = 0; x < YS_EN; x++)
       if (YsA[y * YS_EN + x]) GrRect(x * YS_KARE, y * YS_KARE, YS_KARE - 1, YS_KARE - 1, 10);
-  GrPrint(8, 456, StrPrint("Nesil %d%s", nesil, dur ? "  (durdu)" : ""), 15);
-  GrPrint(180, 456, "Fare: ekle  Boşluk: dur  R: rastgele  C: temizle  Q: çık", 7);
+  U8 *yazi = StrPrint(YsNesil, nesil, dur ? YsDurdu : YsBos);
+  GrPrint(8, 456, yazi, 15);
+  Free(yazi);
+  GrPrint(180, 456, YsYardim, 7);
   GrFlip;
 }
 
@@ -53,7 +58,7 @@ U0 Yasam()
   YsRastgele;
   while (TRUE) {
     c = KeyScan;
-    if (c == 'q' || c == 'Q') break;
+    if (c == 'q' || c == 'Q' || c == 27) break;
     if (c == ' ') dur = !dur;
     if (c == 'r' || c == 'R') { YsRastgele; nesil = 0; }
     if (c == 'c' || c == 'C') { MemSet(YsA, 0, YS_EN * YS_BOY); nesil = 0; }
