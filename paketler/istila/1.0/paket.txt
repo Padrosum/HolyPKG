@@ -1,0 +1,6 @@
+ad: istila
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Uzaylı gemilerini vur, siperlerin arkasında kal
+aç: Istila.HC

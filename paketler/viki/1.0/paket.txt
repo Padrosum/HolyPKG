@@ -1,0 +1,6 @@
+ad: viki
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Vikipedi'de arar, maddenin özetini gösterir
+aç: Viki.HC

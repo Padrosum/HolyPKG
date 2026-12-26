@@ -1,0 +1,6 @@
+ad: satranc
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Bilgisayara karşı satranç, üç zorluk
+aç: Satranc.HC

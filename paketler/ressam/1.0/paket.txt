@@ -1,0 +1,6 @@
+ad: ressam
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Fareyle 16 renkli resim çiz, BMP olarak kaydet
+aç: Ressam.HC

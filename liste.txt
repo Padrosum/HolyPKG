@@ -1,12 +1,20 @@
 HolyPKG	1
 P	bloklar	1.0	Padros	GPL-3.0-or-later	Düşen blokları yerleştir, satırları doldur	Bloklar.HC	
 D	Bloklar.HC	5577	4264f56b461f5033f58b82e6e79ff09475f7bb6cb6ec779810724d63e049f69d
+P	istila	1.0	Padros	GPL-3.0-or-later	Uzaylı gemilerini vur, siperlerin arkasında kal	Istila.HC	
+D	Istila.HC	9038	55998be7fa199bba28bd00babac620800c53c1db64f0c6904f672a7a316f723b
 P	mayin	1.0	Padros	GPL-3.0-or-later	Mayın tarlası; sol düğme açar, sağ düğme bayrak koyar	Mayin.HC	
 D	Mayin.HC	4225	b2b88bcb24e930a7d8b7623f0c8606167aba2cbf84b1b8c85750456a1b5fea34
 P	piyano	1.0	Padros	GPL-3.0-or-later	Klavyeyle çalınan piyano	Piyano.HC	
 D	Piyano.HC	2951	0a3223b9b50de942b996db87b8b730eee9248b9f97636cef0815cc07edbf05c6
+P	ressam	1.0	Padros	GPL-3.0-or-later	Fareyle 16 renkli resim çiz, BMP olarak kaydet	Ressam.HC	
+D	Ressam.HC	9104	15d2db3d76db1f543db8c42b63ace8de041f93c0e48939f9c266b7a8f57b4067
 P	saat	1.0	Padros	GPL-3.0-or-later	Tam pencere akrepli yelkovanlı saat	Saat.HC	
 D	Saat.HC	1731	3ba8c45ff90aa3befa3525560c8e872a889b8b742607c445cfcfafb24548c9e5
+P	satranc	1.0	Padros	GPL-3.0-or-later	Bilgisayara karşı satranç, üç zorluk	Satranc.HC	
+D	Satranc.HC	21534	d5ad92d22791f4900136b544ed11f651393f1c663a8951ddb497faa694ab1c0d
+P	viki	1.0	Padros	GPL-3.0-or-later	Vikipedi'de arar, maddenin özetini gösterir	Viki.HC	
+D	Viki.HC	5396	2659cd363b0865d4d5a8dc0ea008083352ced2151ecfc1568af6f7e11d1518ba
 P	yasam	1.0	Padros	GPL-3.0-or-later	Conway'in Yaşam Oyunu; fareyle hücre ekle, izle	Yasam.HC	
 D	Yasam.HC	2106	9fbf6ed0eff8c79bf50af680b5ce3e8e09d706230495f1c2fd411835ba7940b6
 P	zar	1.0	Padros	GPL-3.0-or-later	Zar atar; Zar(3) ile üç zar	Zar.HC	
