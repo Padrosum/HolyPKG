@@ -1,0 +1,5 @@
+HolyPKG	1
+P	yasam	1.0	Padros	GPL-3.0-or-later	Conway'in Yaşam Oyunu; fareyle hücre ekle, izle	Yasam.HC	
+D	Yasam.HC	1898	523bfcebcd646af15bc4ee5aa12acd2ab35040d1f1a622d1e45c8d14ad32a670
+P	zar	1.0	Padros	GPL-3.0-or-later	Zar atar; Zar(3) ile üç zar	Zar.HC	
+D	Zar.HC	364	5150d3c49028364aabb8b58790db8713b45a2dfb16e1e34d6150cb27c8405835
