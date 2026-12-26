@@ -1,0 +1,6 @@
+ad: sayac
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Metin dosyasında satır, sözcük ve en sık geçenleri sayar; Arkheos ile yazıldı
+aç: Sayac.motorice

@@ -1,0 +1,6 @@
+ad: gunluk
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Tarihli günlük tutar; Arkheos ile yazıldı
+aç: Gunluk.motorice

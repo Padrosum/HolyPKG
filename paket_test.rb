@@ -74,6 +74,16 @@ class PaketTest < Sinama
 
   def test_hayir = (calis("ekle", proje, cevap: "h\n"); refute Dir.exist?(File.join(@kok, "paketler/dene")))
   def test_dikkat = assert_includes(calis("bak", proje({}, "A.HC" => "Del(\"/Home/x\");\n"))[0], "A.HC:1  [siler ya da taşır]")
+  def test_arkheos
+    out, s = calis("ekle", proje({ "aç" => "A.motorice" }, "A.motorice" => "sil \"/Home/x\"\nyaz \"silgi\"\n$ ls\n"))
+    assert s.success?, out
+    assert_includes out, "A.motorice:1  [siler ya da taşır]"
+    assert_includes out, "A.motorice:3  [kabuk komutu]"
+    refute out.include?("A.motorice:2"), out
+    assert_match(/^P\tdene\t1\.0\tA\tMIT\tx\tA\.motorice\t$/, liste)
+  end
+
+  def test_ac_belge = reddet("pakette yok", proje({ "aç" => "A.TXT" }, "A.TXT" => "x"))
   def test_ad = reddet("ad:", proje({ "ad" => "../x" }))
   def test_eksik = reddet("lisans eksik", proje({ "lisans" => nil }))
   def test_sekme = reddet("sekme", proje({ "açıklama" => "a\tb" }))

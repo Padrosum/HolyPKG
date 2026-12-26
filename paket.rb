@@ -12,7 +12,7 @@ PAKETLER = File.join(KOK, "paketler")
 ALANLAR = { "ad" => true, "sürüm" => true, "yazar" => true, "lisans" => true, "açıklama" => true, "aç" => false, "gerek" => false }.freeze
 AD = /\A[a-z0-9][a-z0-9-]{0,23}\z/
 SURUM = /\A[0-9]+(\.[0-9]+){0,3}\z/
-DOSYA = /\A(?=.{4,40}\z)[A-Za-z0-9_-][A-Za-z0-9._-]*\.(HC|DD|TXT)\z/
+DOSYA = /\A(?=.{4,40}\z)[A-Za-z0-9_-][A-Za-z0-9._-]*\.(HC|motorice|DD|TXT)\z/
 DOSYA_BOY = 256 * 1024
 EN_COK = 32
 # İşlev adı => neden bakmalı. Engel değildir; son karar okuyanındır.
@@ -24,6 +24,12 @@ DIKKAT = {
   /\b(Wifi\w+|CfgSet)\b/ => "ayar ya da Wi-Fi",
   /\b(WinOpen|Spawn|Kill|ShutDown|Reboot|ExePutS|StreamPrint)\b|#exe/ => "başka kod ya da pencere",
   /#include/ => "başka dosya",
+  /(?<!\p{L})(indir)(?!\p{L})/ => "internet",
+  /(?<!\p{L})(sil|taşı)(?!\p{L})/ => "siler ya da taşır",
+  /(?<!\p{L})(kaydet|sonuna_ekle|kopyala|klasör_aç)(?!\p{L})/ => "dosya yazar",
+  /(?<!\p{L})(oku|dosyalar|tüm_dosyalar)(?!\p{L})/ => "dosya okur",
+  /^\s*\$|\$\(/ => "kabuk komutu",
+  /(?<!\p{L})kullan(?!\p{L})/ => "başka dosya",
   /Adam\.HC|Pkg\.HC|PkAdres/ => "SİSTEM DOSYASI"
 }.freeze
 
@@ -70,13 +76,13 @@ def oku(klasor)
   adlar.each do |a|
     yol = File.join(klasor, a)
     raise Hata, "#{a}: yalnız düz dosya olabilir, klasör ya da bağlantı olmaz" if File.symlink?(yol) || !File.file?(yol)
-    raise Hata, "#{a}: ad Türkçe harf ve boşluk içermemeli, .HC .DD ya da .TXT ile bitmeli" unless a.match?(DOSYA)
+    raise Hata, "#{a}: ad Türkçe harf ve boşluk içermemeli, .HC .motorice .DD ya da .TXT ile bitmeli" unless a.match?(DOSYA)
     raise Hata, "#{a}: #{DOSYA_BOY / 1024} KB'den büyük" if File.size(yol) > DOSYA_BOY
     raise Hata, "#{a}: boş" if File.zero?(yol)
     metin(yol)
   end
   raise Hata, "Yalnız harf boyu farklı iki dosya var" if adlar.map(&:downcase).uniq.size != adlar.size
-  raise Hata, "aç: #{b["aç"]} pakette yok" if b["aç"] && !(adlar.include?(b["aç"]) && b["aç"].end_with?(".HC"))
+  raise Hata, "aç: #{b["aç"]} pakette yok" if b["aç"] && !(adlar.include?(b["aç"]) && b["aç"].end_with?(".HC", ".motorice"))
   [b, adlar]
 end
 

@@ -1,0 +1,39 @@
+# Günlük: yazdığın satırları tarih ve saatle /Home/Gunluk.txt dosyasına ekler.
+#   arkheos Gunluk             son yazılanları gösterir, yenisini sorar
+#   arkheos Gunluk ara söz     içinde söz geçen satırları gösterir
+dosya = "/Home/Gunluk.txt"
+
+satır = []
+eğer var_mı(dosya)
+  satır = oku(dosya).satırlar
+son
+
+eğer argümanlar[0] == "ara"
+  söz = argümanlar[1..-1].birleştir(" ")
+  eğer söz.boş_mu
+    hata "Ne aransın? Örnek: arkheos Gunluk ara kitap"
+  son
+  bulunan = satır.içeren(söz)
+  her s içinde bulunan
+    yaz s
+  son
+  yaz "#{bulunan.boy} satır"
+  çık
+son
+
+eğer satır.boş_mu
+  yaz "Günlüğün boş. İlk satırını yaz."
+son
+her s içinde satır.son(10)
+  yaz s
+son
+
+yaz "Bitirmek için boş bırakıp Enter'a bas."
+iken doğru
+  yeni = sor("> ")
+  eğer yeni.boş_mu veya yeni.kırp.boş_mu
+    dur
+  son
+  sonuna_ekle "#{tarih} #{saat}  #{yeni.kırp}\n", dosya
+son
+yaz "Günlük: #{dosya}"

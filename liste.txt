@@ -1,6 +1,8 @@
 HolyPKG	1
 P	bloklar	1.0	Padros	GPL-3.0-or-later	Düşen blokları yerleştir, satırları doldur	Bloklar.HC	
 D	Bloklar.HC	5577	4264f56b461f5033f58b82e6e79ff09475f7bb6cb6ec779810724d63e049f69d
+P	gunluk	1.0	Padros	GPL-3.0-or-later	Tarihli günlük tutar; Arkheos ile yazıldı	Gunluk.motorice	
+D	Gunluk.motorice	949	d5a097755ee27b9e984459b30d623cf586b9037ca6336df6244ecec90143c4f0
 P	istila	1.0	Padros	GPL-3.0-or-later	Uzaylı gemilerini vur, siperlerin arkasında kal	Istila.HC	
 D	Istila.HC	9038	55998be7fa199bba28bd00babac620800c53c1db64f0c6904f672a7a316f723b
 P	mayin	1.0	Padros	GPL-3.0-or-later	Mayın tarlası; sol düğme açar, sağ düğme bayrak koyar	Mayin.HC	
@@ -13,6 +15,8 @@ P	saat	1.0	Padros	GPL-3.0-or-later	Tam pencere akrepli yelkovanlı saat	Saat.HC
 D	Saat.HC	1731	3ba8c45ff90aa3befa3525560c8e872a889b8b742607c445cfcfafb24548c9e5
 P	satranc	1.0	Padros	GPL-3.0-or-later	Bilgisayara karşı satranç, üç zorluk	Satranc.HC	
 D	Satranc.HC	21534	d5ad92d22791f4900136b544ed11f651393f1c663a8951ddb497faa694ab1c0d
+P	sayac	1.0	Padros	GPL-3.0-or-later	Metin dosyasında satır, sözcük ve en sık geçenleri sayar; Arkheos ile yazıldı	Sayac.motorice	
+D	Sayac.motorice	713	3b0fc3e7a3ffe22924720424c464e6639bdb4527dc1299099969cde7fc34196d
 P	viki	1.0	Padros	GPL-3.0-or-later	Vikipedi'de arar, maddenin özetini gösterir	Viki.HC	
 D	Viki.HC	5396	2659cd363b0865d4d5a8dc0ea008083352ced2151ecfc1568af6f7e11d1518ba
 P	yasam	1.0	Padros	GPL-3.0-or-later	Conway'in Yaşam Oyunu; fareyle hücre ekle, izle	Yasam.HC	

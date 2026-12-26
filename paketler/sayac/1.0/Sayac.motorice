@@ -1,0 +1,27 @@
+# Sayaç: bir metin dosyasının satırlarını, sözcüklerini ve en sık geçenleri sayar.
+#   arkheos Sayac /Doc/Terry.DD
+yol = argümanlar[0] veya sor("Hangi dosya? ")
+eğer değil var_mı(yol) veya klasör_mü(yol)
+  hata "Dosya yok: #{yol}"
+son
+
+metin = oku(yol)
+düz = metin.küçük
+her im içinde ".,;:!?()[]{}<>\"'=+*/|#$".harfler
+  düz = düz.değiştir(im, " ")
+son
+sözler = düz.böl
+
+yaz "#{metin.satırlar.boy} satır, #{sözler.boy} sözcük, #{metin.boy} harf"
+
+sayı = {}
+her s içinde sözler
+  eğer s.boy > 2
+    sayı[s] = (sayı[s] veya 0) + 1
+  son
+son
+
+sıralı = sayı.anahtarlar.sırala yap |s| sayı[s] son
+her s içinde sıralı.ters.ilk(10)
+  yaz "#{s.doldur(20)} #{sayı[s]}"
+son
