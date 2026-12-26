@@ -14,7 +14,7 @@ pkg liste          kurulu olanlar
 ## Programını eklemek
 
 Paketleri yalnız Alihan (Padros) ekler. Projeni bir klasörde zip'leyip ona e-postayla gönder;
-incelenip uygun bulunursa senin adınla yayımlanır. (Gönderim adresi yakında buraya yazılacak.) Klasörde şunlar olsun:
+incelenip uygun bulunursa senin adınla yayımlanır. Gönderim adresi: [adrianpadros@proton.me](mailto:adrianpadros@proton.me). Klasörde şunlar olsun:
 
 - Programın: `.HC` (HolyP), istersen `.DD` belge ve `.TXT` metin. Alt klasör olmaz; dosya adlarında Türkçe harf
   ve boşluk olmaz. En çok 32 dosya, her biri en çok 256 KB, UTF-8.
