@@ -1,0 +1,6 @@
+ad: kart
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Soru cevap kartlarıyla ezber; bilemediklerini daha sık sorar; Arkheos ile yazıldı
+aç: Kart.motorice

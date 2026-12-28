@@ -1,0 +1,293 @@
+# Kıyas: iki öncül ve bir sonuçtan oluşan çıkarımı Aristoteles mantığıyla sınar.
+#   arkheos Kiyas                                   cümleleri sorar
+#   arkheos Kiyas "öncül" "öncül" "sonuç"           bir kez sınar
+# Cümleler:  Her X Y'dir / Hiçbir X Y değildir / Bazı X'ler Y'dir / Bazı X'ler Y değildir
+# "Sokrates insandır" gibi tekil cümle tümel sayılır.
+
+# Figür ve kip -> geleneksel ad. Bunların dışındakiler geçersizdir.
+kipler = {"1AAA": "Barbara", "1EAE": "Celarent", "1AII": "Darii", "1EIO": "Ferio", "1AAI": "Barbari", "1EAO": "Celaront"}
+kipler["2EAE"] = "Cesare"
+kipler["2AEE"] = "Camestres"
+kipler["2EIO"] = "Festino"
+kipler["2AOO"] = "Baroco"
+kipler["2EAO"] = "Cesaro"
+kipler["2AEO"] = "Camestros"
+kipler["3AAI"] = "Darapti"
+kipler["3IAI"] = "Disamis"
+kipler["3AII"] = "Datisi"
+kipler["3EAO"] = "Felapton"
+kipler["3OAO"] = "Bocardo"
+kipler["3EIO"] = "Ferison"
+kipler["4AAI"] = "Bramantip"
+kipler["4AEE"] = "Camenes"
+kipler["4IAI"] = "Dimaris"
+kipler["4EAO"] = "Fesapo"
+kipler["4EIO"] = "Fresison"
+kipler["4AEO"] = "Camenop"
+# Yalnız o terimden en az bir tane varsa geçerli olanlar.
+varlık = {"1AAI": "küçük", "1EAO": "küçük", "2EAO": "küçük", "2AEO": "küçük", "4AEO": "küçük", "3AAI": "orta", "3EAO": "orta", "4EAO": "orta", "4AAI": "büyük"}
+
+bildirme = ["dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür"]
+ekler = bildirme + ["lar", "ler"]
+
+# Sözcüğün eksiz olabilecek biçimleri: insanlardır -> insanlardır, insanlar, insan
+işlev adaylar(sözcük)
+  liste = [sözcük]
+  i = 0
+  iken i < liste.boy
+    x = liste[i]
+    her ek içinde ekler
+      eğer x.biter(ek) ve x.boy - ek.boy >= 2
+        liste.ekle x[0..(x.boy - ek.boy - 1)]
+      son
+    son
+    i += 1
+  son
+  liste
+son
+
+# İki terim aynı mı: son sözcüklerin ekleri sayılmaz, öncekiler birebir aynı olmalı.
+işlev aynı(a, b)
+  eğer a.boy != b.boy
+    döndür yanlış
+  son
+  eğer a.boy > 1 ve a[0..-2] != b[0..-2]
+    döndür yanlış
+  son
+  öbür = adaylar(b[-1])
+  her x içinde adaylar(a[-1])
+    eğer öbür.içerir(x)
+      döndür doğru
+    son
+  son
+  yanlış
+son
+
+# Terimi yazdırmak için bildirme ekini atar.
+işlev yazılış(terim)
+  s = terim[-1]
+  her ek içinde bildirme
+    eğer s.biter(ek) ve s.boy - ek.boy >= 3
+      s = s[0..(s.boy - ek.boy - 1)]
+      dur
+    son
+  son
+  eğer terim.boy > 1
+    s = terim[0..-2].birleştir(" ") + " " + s
+  son
+  "\"#{s}\""
+son
+
+# Cümleyi çözer: tür (A, E, I, O), sözcükler, tekil mi.
+işlev çöz(cümle)
+  s = cümle.küçük
+  her im içinde [".", ",", ";", "!", "?", "\""]
+    s = s.değiştir(im, " ")
+  son
+  s = s.değiştir("’", "'").değiştir("â", "a").değiştir("hiç bir ", "hiçbir ").değiştir("en az bir ", "bazı ")
+  # Kesme imi ek ayırır; adaylar() eki zaten atar.
+  s = s.değiştir("'", "")
+  k = s.böl.seç yap |x| x != "bir" son
+  eğer k.boy > 0 ve k[0] == "öyleyse"
+    k = k[1..-1]
+  yoksa eğer k.boy > 1 ve (k[0] == "o" ve k[1] == "halde" veya k[0] == "demek" ve k[1] == "ki")
+    k = k[2..-1]
+  son
+  olumsuz = yanlış
+  eğer k.boy > 0 ve ["değil", "değildir", "değildirler", "değiller"].içerir(k[-1])
+    olumsuz = doğru
+    k = k[0..-2]
+  son
+  ilk = k[0] veya ""
+  tür = "tekil"
+  eğer ["her", "bütün", "tüm"].içerir(ilk)
+    eğer olumsuz
+      hata "\"Her X Y değildir\" iki anlama gelir. \"Hiçbir X Y değildir\" ya da \"Bazı X Y değildir\" yaz."
+    son
+    tür = "A"
+  yoksa eğer ilk == "hiçbir"
+    eğer değil olumsuz
+      hata "\"Hiçbir\" ile başlayan cümle \"değildir\" ile bitmeli."
+    son
+    tür = "E"
+  yoksa eğer ["bazı", "kimi"].içerir(ilk)
+    tür = "I"
+    eğer olumsuz
+      tür = "O"
+    son
+  son
+  tekil = tür == "tekil"
+  eğer tekil
+    tür = "A"
+    eğer olumsuz
+      tür = "E"
+    son
+  yoksa
+    k = k[1..-1]
+  son
+  eğer k.boy < 2
+    hata "Cümlede iki kavram olmalı. Örnek: Her insan ölümlüdür"
+  son
+  {"tür": tür, "k": k, "tekil": tekil}
+son
+
+# Cümlenin özne ve yüklem olarak bölünebileceği yerler.
+işlev bölmeler(k)
+  liste = []
+  her i içinde 1..(k.boy - 1)
+    liste.ekle [k[0..(i - 1)], k[i..-1]]
+  son
+  liste
+son
+
+# Öncülde `terim` nerede: 0 özne, 1 yüklem, boş yok.
+işlev yeri(b, terim)
+  eğer aynı(b[0], terim)
+    döndür 0
+  son
+  eğer aynı(b[1], terim)
+    döndür 1
+  son
+  boş
+son
+
+# Üç terimi ve figürü bulur. Çok sözcüklü kavramların sınırı bilinmez, uyan bölme aranır.
+işlev yerleştir(ö1, ö2, sonuç)
+  her c içinde bölmeler(sonuç["k"])
+    eğer aynı(c[0], c[1])
+      geç
+    son
+    her çift içinde [[ö1, ö2], [ö2, ö1]]
+      her a içinde bölmeler(çift[0]["k"])
+        p = yeri(a, c[1])
+        eğer p == boş
+          geç
+        son
+        orta = a[1 - p]
+        eğer aynı(orta, c[0]) veya aynı(orta, c[1])
+          geç
+        son
+        her b içinde bölmeler(çift[1]["k"])
+          s = yeri(b, c[0])
+          eğer s != boş ve aynı(b[1 - s], orta)
+            # Orta terimin yeri figürü verir.
+            figür = [[2, 4], [1, 3]][p][s]
+            döndür {"büyük": çift[0], "küçük": çift[1], "figür": figür, "orta": orta, "S": c[0], "P": c[1]}
+          son
+        son
+      son
+    son
+  son
+  boş
+son
+
+# Terim o yerde bütünüyle mi alınmış: tümelin öznesi, olumsuzun yüklemi.
+işlev dağıtılmış(tür, yer)
+  eğer yer == 0
+    döndür tür == "A" veya tür == "E"
+  son
+  tür == "E" veya tür == "O"
+son
+
+# Bozulan kurallar; geçerli kıyasta boş liste.
+işlev kusurlar(b, k, s, figür, orta, S, P)
+  liste = []
+  büyük_orta = 0
+  eğer figür == 2 veya figür == 4
+    büyük_orta = 1
+  son
+  küçük_orta = 0
+  eğer figür == 1 veya figür == 2
+    küçük_orta = 1
+  son
+  eğer değil dağıtılmış(b, büyük_orta) ve değil dağıtılmış(k, küçük_orta)
+    liste.ekle "Orta terim #{orta} iki öncülde de bütünüyle alınmamış; öncüller onun ayrı parçalarından söz ediyor olabilir."
+  son
+  eğer dağıtılmış(s, 1) ve değil dağıtılmış(b, 1 - büyük_orta)
+    liste.ekle "Sonuç #{P} kavramının bütünü üzerine konuşuyor, öncül ise yalnız bir bölümü üzerine."
+  son
+  eğer dağıtılmış(s, 0) ve değil dağıtılmış(k, 1 - küçük_orta)
+    liste.ekle "Sonuç #{S} kavramının bütünü üzerine konuşuyor, öncül ise yalnız bir bölümü üzerine."
+  son
+  olumsuzlar = ["E", "O"]
+  eğer olumsuzlar.içerir(b) ve olumsuzlar.içerir(k)
+    liste.ekle "İki öncül de olumsuz; aralarında bağ kurulmuyor."
+  yoksa eğer (olumsuzlar.içerir(b) veya olumsuzlar.içerir(k)) ve değil olumsuzlar.içerir(s)
+    liste.ekle "Öncüllerden biri olumsuz, öyleyse sonuç da olumsuz olmalıydı."
+  yoksa eğer olumsuzlar.içerir(s) ve değil olumsuzlar.içerir(b) ve değil olumsuzlar.içerir(k)
+    liste.ekle "İki öncül de olumlu; bunlardan olumsuz sonuç çıkmaz."
+  son
+  liste
+son
+
+işlev sına(c1, c2, c3)
+  ö1 = çöz(c1)
+  ö2 = çöz(c2)
+  s = çöz(c3)
+  y = yerleştir(ö1, ö2, s)
+  eğer y == boş
+    yaz "Kıyas kurulamadı: tam üç kavram bulunmalı, her biri iki cümlede geçmeli."
+    yaz "Sonucun iki kavramı ayrı öncüllerde, üçüncüsü yalnız öncüllerde olur. Aynı kavramı aynı sözcüklerle yaz."
+    döndür boş
+  son
+  b = y["büyük"]["tür"]
+  k = y["küçük"]["tür"]
+  figür = y["figür"]
+  kip = b + k + s["tür"]
+  terimler = {"küçük": yazılış(y["S"]), "orta": yazılış(y["orta"]), "büyük": yazılış(y["P"])}
+  yaz "Küçük terim #{terimler["küçük"]}, orta terim #{terimler["orta"]}, büyük terim #{terimler["büyük"]}"
+  anahtar = figür.yazıya + kip
+  ad = kipler[anahtar]
+  eğer ad == boş
+    yaz "GEÇERSİZ. #{figür}. figür, #{kip} kipi."
+    her neden içinde kusurlar(b, k, s["tür"], figür, terimler["orta"], terimler["küçük"], terimler["büyük"])
+      yaz "- #{neden}"
+    son
+  yoksa
+    yaz "GEÇERLİ. #{figür}. figür, #{kip} kipi: #{ad}."
+    eğer varlık[anahtar] != boş
+      yaz "- En az bir #{terimler[varlık[anahtar]]} bulunduğunu varsayar; modern mantık bunu ayrıca ister."
+    son
+    eğer figür == 4
+      yaz "- Aristoteles üç figür sayar; dördüncüsü sonradan eklendi."
+    son
+  son
+  eğer ö1["tekil"] veya ö2["tekil"] veya s["tekil"]
+    yaz "- Tekil cümle tümel sayıldı."
+  son
+son
+
+eğer argümanlar.boy == 3
+  sına argümanlar[0], argümanlar[1], argümanlar[2]
+  çık
+son
+
+yaz "KIYAS"
+yaz "İki öncül ve bir sonuç yaz; sonucun öncüllerden zorunlu çıkıp çıkmadığını söyleyeyim."
+yaz "Öncüllerin doğru olup olmadığına bakmam: geçerlilik biçimle ilgilidir."
+yaz ""
+yaz "  Her insan ölümlüdür           Hiçbir insan taş değildir"
+yaz "  Bazı insanlar bilgedir        Bazı insanlar bilge değildir"
+yaz "  Sokrates insandır"
+yaz ""
+yaz "Bitirmek için boş bırakıp Enter'a bas."
+iken doğru
+  yaz ""
+  c1 = (sor("1. öncül: ") veya "").kırp
+  eğer c1.boş_mu
+    dur
+  son
+  c2 = (sor("2. öncül: ") veya "").kırp
+  eğer c2.boş_mu
+    dur
+  son
+  c3 = (sor("Sonuç:    ") veya "").kırp
+  eğer c3.boş_mu
+    dur
+  son
+  dene
+    sına c1, c2, c3
+  kurtar h
+    yaz h
+  son
+son

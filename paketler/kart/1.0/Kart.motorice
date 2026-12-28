@@ -1,0 +1,246 @@
+# Kart: soru cevap kartlarıyla ezber. Bildiğin kart giderek seyrek, bilemediğin yeniden sorulur.
+# Her deste /Home/Kart klasöründe bir metin dosyasıdır; her satır bir karttır:  soru = cevap
+# İlerleme aynı adla .kutu dosyasında durur; silinirse deste baştan başlar.
+kök = "/Home/Kart"
+aralık = [0, 1, 3, 7, 14, 30]   # kutu numarası -> kaç gün sonra sorulur
+en_çok = 20                     # bir oturumda sorulan kart
+
+örnek = "Fransa'nın başkenti = Paris\nMısır'ın başkenti = Kahire\nJaponya'nın başkenti = Tokyo\nKanada'nın başkenti = Ottawa\nAvustralya'nın başkenti = Canberra\nBrezilya'nın başkenti = Brasilia\nFas'ın başkenti = Rabat\nYunanistan'ın başkenti = Atina\n"
+
+# 1 Ocak 1970'ten bu yana gün.
+işlev bugün
+  z = şimdi()
+  y = z.yıl
+  ay = z.ay - 3
+  eğer ay < 0
+    ay += 12
+    y -= 1
+  son
+  y * 365 + y // 4 - y // 100 + y // 400 + (ay * 153 + 2) // 5 + z.gün - 719469
+son
+
+# Girdi kesilirse betik biter.
+işlev cevap(soru)
+  c = sor(soru)
+  eğer c == boş
+    çık
+  son
+  c.kırp
+son
+
+işlev yolu(ad, uzantı = "txt")
+  "#{kök}/#{ad}.#{uzantı}"
+son
+
+# [soru, cevap] listesi; " = " bulunmayan satırlar atlanır.
+işlev kartlar(ad)
+  liste = []
+  her s içinde oku(yolu(ad)).satırlar
+    p = s.böl(" = ")
+    eğer p.boy > 1 ve değil p[0].kırp.boş_mu ve değil p[1].kırp.boş_mu
+      liste.ekle [p[0].kırp, p[1..-1].birleştir(" = ").kırp]
+    son
+  son
+  liste
+son
+
+# soru -> [kutu, sorulacağı gün]
+işlev ilerleme(ad)
+  s = {}
+  eğer var_mı(yolu(ad, "kutu"))
+    her satır içinde oku(yolu(ad, "kutu")).satırlar
+      p = satır.böl(" ")
+      eğer p.boy > 2 ve p[0].sayıya != boş ve p[1].sayıya != boş
+        s[p[2..-1].birleştir(" ")] = [p[0].sayıya, p[1].sayıya]
+      son
+    son
+  son
+  s
+son
+
+işlev ilerleme_yaz(ad, durum)
+  satır = []
+  her soru, d içinde durum
+    satır.ekle "#{d[0]} #{d[1]} #{soru}"
+  son
+  kaydet satır.birleştir("\n") + "\n", yolu(ad, "kutu")
+son
+
+işlev günü_gelen(liste, durum)
+  gün = bugün()
+  liste.seç yap |k| durum[k[0]] == boş veya durum[k[0]][1] <= gün son
+son
+
+işlev karıştır(liste)
+  yeni = []
+  iken değil liste.boş_mu
+    yeni.ekle liste.çıkar(rastgele(0, liste.boy - 1))
+  son
+  yeni
+son
+
+işlev bildi_mi(k)
+  c = cevap("> ")
+  eğer c == "."
+    döndür boş
+  son
+  eğer c.küçük == k[1].küçük
+    yaz "Doğru."
+    döndür doğru
+  son
+  yaz "Cevap: #{k[1]}"
+  eğer c.boş_mu
+    döndür yanlış
+  son
+  cevap("Yine de doğru sayılsın mı? (e/h) ").küçük == "e"
+son
+
+işlev çalış(ad)
+  liste = kartlar(ad)
+  eğer liste.boş_mu
+    yaz "Bu destede kart yok. Eklemek için: e"
+    döndür boş
+  son
+  durum = ilerleme(ad)
+  sıra = günü_gelen(liste, durum)
+  sayılır = doğru
+  eğer sıra.boş_mu
+    yaz "Bugünlük kart kalmadı."
+    eğer cevap("Yine de çalışmak ister misin? (e/h) ").küçük != "e"
+      döndür boş
+    son
+    sayılır = yanlış   # günü gelmeden çalışmak kartı ileri atmaz
+    sıra = liste
+  son
+  sıra = karıştır(sıra).ilk(en_çok)
+  toplam = sıra.boy
+  yanlışlar = []
+  doğru_sayısı = 0
+  yaz "#{toplam} kart. Bilmiyorsan boş bırak, bitirmek için . yaz."
+  iken değil sıra.boş_mu
+    k = sıra.çıkar(0)
+    yaz ""
+    yaz k[0]
+    bildi = bildi_mi(k)
+    eğer bildi == boş
+      dur
+    son
+    kutu = (durum[k[0]] veya [0, 0])[0]
+    eğer bildi
+      eğer yanlışlar.içerir(k[0])
+        kutu = 1
+      yoksa
+        doğru_sayısı += 1
+        kutu = [kutu + 1, aralık.boy - 1].en_küçük
+      son
+    yoksa
+      kutu = 0
+      sıra.ekle k   # oturumun sonunda yeniden sorulur
+      eğer değil yanlışlar.içerir(k[0])
+        yanlışlar.ekle k[0]
+      son
+    son
+    eğer sayılır veya kutu == 0
+      durum[k[0]] = [kutu, bugün() + aralık[kutu]]
+      ilerleme_yaz ad, durum
+    son
+  son
+  yaz ""
+  yaz "İlk seferde bildiğin: #{doğru_sayısı}/#{toplam}"
+son
+
+işlev ekle_kart(ad)
+  yaz "Bitirmek için soruyu boş bırak."
+  iken doğru
+    s = cevap("Soru:  ")
+    eğer s.boş_mu
+      dur
+    son
+    c = cevap("Cevap: ")
+    eğer c.boş_mu veya s.içerir(" = ")
+      yaz "Eklenmedi: cevap boş olamaz, soruda \" = \" geçemez."
+    yoksa
+      # Elle düzenlenmiş dosyanın son satırı açık kalmış olabilir.
+      eski = oku(yolu(ad))
+      baş = ""
+      eğer değil eski.boş_mu ve değil eski.biter("\n")
+        baş = "\n"
+      son
+      sonuna_ekle "#{baş}#{s} = #{c}\n", yolu(ad)
+    son
+  son
+son
+
+işlev deste(ad)
+  iken doğru
+    liste = kartlar(ad)
+    yaz ""
+    yaz "#{ad}: #{liste.boy} kart, bugün sorulacak #{günü_gelen(liste, ilerleme(ad)).boy}"
+    c = cevap("Enter: çalış   e: kart ekle   l: listele   g: geri > ").küçük
+    eğer c.boş_mu
+      çalış ad
+    yoksa eğer c == "e"
+      ekle_kart ad
+    yoksa eğer c == "l"
+      her k içinde liste
+        yaz "  #{k[0]} = #{k[1]}"
+      son
+      yaz "Düzeltmek ya da silmek için kabukta: ed \"#{yolu(ad)}\""
+    yoksa eğer c == "g"
+      dur
+    son
+  son
+son
+
+işlev yeni_deste
+  ad = cevap("Destenin adı: ")
+  uygun = değil ad.boş_mu ve ad.boy <= 30 ve değil ad.başlar(".")
+  her im içinde ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"]
+    eğer ad.içerir(im)
+      uygun = yanlış
+    son
+  son
+  eğer değil uygun
+    yaz "Ad en çok 30 harf olur; nokta ile başlamaz, / \\ : * ? \" < > | içermez."
+    döndür boş
+  son
+  eğer var_mı(yolu(ad))
+    yaz "Bu deste zaten var."
+  yoksa
+    kaydet "", yolu(ad)
+    ekle_kart ad
+  son
+  deste ad
+son
+
+eğer değil var_mı(kök)
+  klasör_aç kök
+son
+yaz "KART"
+iken doğru
+  adlar = dosyalar("#{kök}/*.txt").dönüştür yap |d| d.ad[0..-5] son
+  adlar = adlar.sırala
+  yaz ""
+  her sıra, ad içinde adlar
+    yaz "  #{sıra + 1}. #{ad}"
+  son
+  eğer adlar.boş_mu
+    yaz "Henüz desten yok."
+    c = cevap("y: yeni deste   ö: örnek deste (başkentler)   Enter: çık > ").küçük
+  yoksa
+    c = cevap("Numara: aç   y: yeni deste   Enter: çık > ").küçük
+  son
+  no = c.sayıya
+  eğer c.boş_mu
+    dur
+  yoksa eğer c == "y"
+    yeni_deste()
+  yoksa eğer c == "ö" ve adlar.boş_mu
+    kaydet örnek, yolu("Başkentler")
+    deste "Başkentler"
+  yoksa eğer no != boş ve no.tam_sayı_mı ve no >= 1 ve no <= adlar.boy
+    deste adlar[no - 1]
+  yoksa
+    yaz "Listeden bir numara yaz."
+  son
+son

@@ -1,0 +1,6 @@
+ad: hava
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Yazdığın şehrin hava durumu ve altı günlük tahmini
+aç: Hava.HC

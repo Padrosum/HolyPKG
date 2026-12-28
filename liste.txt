@@ -3,8 +3,14 @@ P	bloklar	1.0	Padros	GPL-3.0-or-later	Düşen blokları yerleştir, satırları 
 D	Bloklar.HC	5577	4264f56b461f5033f58b82e6e79ff09475f7bb6cb6ec779810724d63e049f69d
 P	gunluk	1.0	Padros	GPL-3.0-or-later	Tarihli günlük tutar; Arkheos ile yazıldı	Gunluk.motorice	
 D	Gunluk.motorice	949	d5a097755ee27b9e984459b30d623cf586b9037ca6336df6244ecec90143c4f0
+P	hava	1.0	Padros	GPL-3.0-or-later	Yazdığın şehrin hava durumu ve altı günlük tahmini	Hava.HC	
+D	Hava.HC	13835	80757bd1729f43bbe168da0b3b39d29a2bfff9417d12c3a165e95e895b351a26
 P	istila	1.0	Padros	GPL-3.0-or-later	Uzaylı gemilerini vur, siperlerin arkasında kal	Istila.HC	
 D	Istila.HC	9038	55998be7fa199bba28bd00babac620800c53c1db64f0c6904f672a7a316f723b
+P	kart	1.0	Padros	GPL-3.0-or-later	Soru cevap kartlarıyla ezber; bilemediklerini daha sık sorar; Arkheos ile yazıldı	Kart.motorice	
+D	Kart.motorice	6363	cddfd1bf5798e536ecc8015b179294edc3eb61f0fe38448d1271898b1315d222
+P	kiyas	1.0	Padros	GPL-3.0-or-later	Aristoteles kıyaslarını sınar: geçerli mi, figürü, kipi, yanlışsa nedeni; Arkheos ile yazıldı	Kiyas.motorice	
+D	Kiyas.motorice	9190	01f77cc950458356e1dd1eefa747b0bc071c1bf286100339cf7fb001df40cd7d
 P	mayin	1.0	Padros	GPL-3.0-or-later	Mayın tarlası; sol düğme açar, sağ düğme bayrak koyar	Mayin.HC	
 D	Mayin.HC	4225	b2b88bcb24e930a7d8b7623f0c8606167aba2cbf84b1b8c85750456a1b5fea34
 P	piyano	1.0	Padros	GPL-3.0-or-later	Klavyeyle çalınan piyano	Piyano.HC	
@@ -17,6 +23,8 @@ P	satranc	1.0	Padros	GPL-3.0-or-later	Bilgisayara karşı satranç, üç zorluk	
 D	Satranc.HC	21534	d5ad92d22791f4900136b544ed11f651393f1c663a8951ddb497faa694ab1c0d
 P	sayac	1.0	Padros	GPL-3.0-or-later	Metin dosyasında satır, sözcük ve en sık geçenleri sayar; Arkheos ile yazıldı	Sayac.motorice	
 D	Sayac.motorice	713	3b0fc3e7a3ffe22924720424c464e6639bdb4527dc1299099969cde7fc34196d
+P	takvim	1.0	Padros	GPL-3.0-or-later	Ay görünümlü takvim; günlere not ekle, yaklaşanları gör	Takvim.HC	
+D	Takvim.HC	11263	ac1330eb6b946533a499e017af58dfb8e875e21592238f8a0193b61d78530b5b
 P	viki	1.0	Padros	GPL-3.0-or-later	Vikipedi'de arar, maddenin özetini gösterir	Viki.HC	
 D	Viki.HC	5396	2659cd363b0865d4d5a8dc0ea008083352ced2151ecfc1568af6f7e11d1518ba
 P	yasam	1.0	Padros	GPL-3.0-or-later	Conway'in Yaşam Oyunu; fareyle hücre ekle, izle	Yasam.HC	

@@ -1,0 +1,6 @@
+ad: kiyas
+sürüm: 1.0
+yazar: Padros
+lisans: GPL-3.0-or-later
+açıklama: Aristoteles kıyaslarını sınar: geçerli mi, figürü, kipi, yanlışsa nedeni; Arkheos ile yazıldı
+aç: Kiyas.motorice
