@@ -1,6 +1,6 @@
 # HolyPKG
 
-[AthenaOs](https://github.com/Padrosum/AthenaOs) için paketler. AthenaOs'un kabuğunda:
+[KatharsisOS](https://github.com/Padrosum/KatharsisOS) için paketler. KatharsisOS'un kabuğunda:
 
 ```
 pkg ara            paketleri listeler
@@ -38,7 +38,7 @@ dağıtmaya izin versin. Güncelleme için sürümü artırıp yeniden gönder.
 
 ## Güvenlik
 
-Her paket eklenmeden önce okunur, ama AthenaOs programları birbirinden yalıtmaz: açtığın paket dosyalarını
+Her paket eklenmeden önce okunur, ama KatharsisOS programları birbirinden yalıtmaz: açtığın paket dosyalarını
 okuyabilir ve internete bağlanabilir. İnen dosyaların SHA-256 özeti `liste.txt` ile karşılaştırılır.
 
 ## Bakım
